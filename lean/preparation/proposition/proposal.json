@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Is the independence polynomial $I_n(x)=I(G_n;x)$ unimodal for every integer $n\\ge 2$?",
+      "id": "moduli-and-question",
+      "lean_fragment": "  ∀ n : ℕ, 1 < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $n\\ge 2$ be an integer and $G_n=\\mathcal G(\\mathbb Z/n\\mathbb Z)$. Its vertices are the nonunits outside the Jacobson radical. Two distinct vertices $a,b$ are adjacent if their generated ideals sum to $\\mathbb Z/n\\mathbb Z$. An independent set contains no adjacent pair, and the empty set is included in the count.",
+      "id": "reduced-graph-and-independence",
+      "lean_fragment": "    let primes := n.primeFactors\n    let types := (primes.powerset.erase ∅).erase primes\n    let radical := primes.prod (fun p => p)\n    let weight := fun A : Finset ℕ =>\n      (n / radical) * (primes \\ A).prod (fun p => p - 1)\n    let independence : Polynomial ℤ := by\n      classical\n      exact types.powerset.sum fun family =>\n        if ∀ A ∈ family, ∀ B ∈ family, (A ∩ B).Nonempty then\n          family.prod fun A => (1 + Polynomial.X) ^ (weight A) - 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $P_n$ be the set of distinct prime divisors of $n$ and let $\\mathcal P_n$ be the set of nonempty proper subsets of $P_n$. For $A\\in\\mathcal P_n$, define\n$$w_n(A)=\\frac{n}{\\prod_{p\\in P_n}p}\\prod_{p\\in P_n\\setminus A}(p-1).$$",
+      "id": "types-and-class-sizes",
+      "lean_fragment": "    let primes := n.primeFactors\n    let types := (primes.powerset.erase ∅).erase primes\n    let radical := primes.prod (fun p => p)\n    let weight := fun A : Finset ℕ =>\n      (n / radical) * (primes \\ A).prod (fun p => p - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "By Theorem Five dot Five and Corollary Five dot Four, the polynomial in question is\n$$I_n(x)=\\sum_{\\substack{\\mathcal F\\subseteq\\mathcal P_n\\\\\\mathcal F\\text{ intersecting}}}\\ \\prod_{A\\in\\mathcal F}\\bigl((1+x)^{w_n(A)}-1\\bigr).$$\nAn intersecting family has $A\\cap B\\ne\\varnothing$ for every $A,B\\in\\mathcal F$.",
+      "id": "intersecting-family-polynomial",
+      "lean_fragment": "    let independence : Polynomial ℤ := by\n      classical\n      exact types.powerset.sum fun family =>\n        if ∀ A ∈ family, ∀ B ∈ family, (A ∩ B).Nonempty then\n          family.prod fun A => (1 + Polynomial.X) ^ (weight A) - 1\n        else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The empty family contributes $1$. When $n$ is a prime power, $G_n$ is empty and $I_n(x)=1$.",
+      "id": "empty-family-and-prime-powers",
+      "lean_fragment": "    let types := (primes.powerset.erase ∅).erase primes\n    let radical := primes.prod (fun p => p)\n    let weight := fun A : Finset ℕ =>\n      (n / radical) * (primes \\ A).prod (fun p => p - 1)\n    let independence : Polynomial ℤ := by\n      classical\n      exact types.powerset.sum fun family =>\n        if ∀ A ∈ family, ∀ B ∈ family, (A ∩ B).Nonempty then\n          family.prod fun A => (1 + Polynomial.X) ^ (weight A) - 1\n        else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Writing $I_n(x)=\\sum_{j=0}^{d_n}a_{n,j}x^j$, with $d_n=\\deg I_n$ and $a_{n,j}$ the number of independent sets of size $j$",
+      "id": "coefficients-and-degree",
+      "lean_fragment": "    ∃ m : ℕ, m ≤ independence.natDegree ∧\n      (∀ j : ℕ, j < m → independence.coeff j ≤ independence.coeff (j + 1)) ∧\n      (∀ j : ℕ, m ≤ j → j < independence.natDegree →\n        independence.coeff (j + 1) ≤ independence.coeff j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the question is whether there is always an index $0\\le m\\le d_n$ with\n$$a_{n,0}\\le\\cdots\\le a_{n,m}\\ge\\cdots\\ge a_{n,d_n}.$$",
+      "id": "weak-unimodal-peak",
+      "lean_fragment": "    ∃ m : ℕ, m ≤ independence.natDegree ∧\n      (∀ j : ℕ, j < m → independence.coeff j ≤ independence.coeff (j + 1)) ∧\n      (∀ j : ℕ, m ≤ j → j < independence.natDegree →\n        independence.coeff (j + 1) ≤ independence.coeff j)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-dd6ea2871c8fe288c060bf34cee0b00deceb33c0",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition uses the intersecting-family formula to express the independent-set counts uniformly and states the existence of a weak peak for each modulus, including prime powers.",
+      "credit": "Elham Mehdi-Nezhad posed the question and proved the intersecting-family formula and the residue-ring class sizes used here. The cited work of B. A. Rather treats related polynomials of the full comaximal graph for the cases described in the paper.",
+      "motivation": "Independent sets of different sizes give a sequence of counts in each reduced comaximal graph. The question asks whether the counts always rise weakly and then fall weakly for every modulus allowed by the paper.",
+      "statement": "Is the independence polynomial $I_n(x)=I(G_n;x)$ unimodal for every integer $n\\ge 2$?\n\nLet $P_n$ be the set of distinct prime divisors of $n$ and let $\\mathcal P_n$ be the set of nonempty proper subsets of $P_n$. For $A\\in\\mathcal P_n$, define\n$$w_n(A)=\\frac{n}{\\prod_{p\\in P_n}p}\\prod_{p\\in P_n\\setminus A}(p-1).$$\nBy Theorem Five dot Five and Corollary Five dot Four, the polynomial in question is\n$$I_n(x)=\\sum_{\\substack{\\mathcal F\\subseteq\\mathcal P_n\\\\\\mathcal F\\text{ intersecting}}}\\ \\prod_{A\\in\\mathcal F}\\bigl((1+x)^{w_n(A)}-1\\bigr).$$\nAn intersecting family has $A\\cap B\\ne\\varnothing$ for every $A,B\\in\\mathcal F$. The empty family contributes $1$. When $n$ is a prime power, $G_n$ is empty and $I_n(x)=1$.\n\nWriting $I_n(x)=\\sum_{j=0}^{d_n}a_{n,j}x^j$, with $d_n=\\deg I_n$ and $a_{n,j}$ the number of independent sets of size $j$, the question is whether there is always an index $0\\le m\\le d_n$ with\n$$a_{n,0}\\le\\cdots\\le a_{n,m}\\ge\\cdots\\ge a_{n,d_n}.$$",
+      "title": "Unimodality of independence polynomials of comaximal graphs of integer residue rings"
+    },
+    "zh": {
+      "contribution": "冻结命题利用相交族公式统一表示独立集计数，并要求每个模数都有一个允许平台的峰值下标，素数幂也在其范围内。",
+      "credit": "Elham Mehdi-Nezhad 提出了这个问题，并证明了此处所用的相交族公式和剩余类环的类型类大小公式。引文中的 B. A. Rather 研究了论文所述情形下全顶点共极大图的相关多项式。",
+      "motivation": "约化共极大图中各个大小的独立集个数构成一个序列。本题询问论文范围内的每个模数是否都使这个序列先不减后不增。",
+      "statement": "对每个整数 $n\\ge 2$，独立多项式 $I_n(x)=I(G_n;x)$ 是否单峰？\n\n令 $P_n$ 为 $n$ 的所有不同素因子组成的集合，令 $\\mathcal P_n$ 为 $P_n$ 的非空真子集所组成的集合。对 $A\\in\\mathcal P_n$，定义\n$$w_n(A)=\\frac{n}{\\prod_{p\\in P_n}p}\\prod_{p\\in P_n\\setminus A}(p-1).$$\n由第五节第五定理与第五节第四推论，所问多项式为\n$$I_n(x)=\\sum_{\\substack{\\mathcal F\\subseteq\\mathcal P_n\\\\\\mathcal F\\text{ 相交}}}\\ \\prod_{A\\in\\mathcal F}\\bigl((1+x)^{w_n(A)}-1\\bigr).$$\n相交族满足对每个 $A,B\\in\\mathcal F$ 都有 $A\\cap B\\ne\\varnothing$。空族贡献 $1$。当 $n$ 为素数幂时，$G_n$ 是空图，且 $I_n(x)=1$。\n\n写作 $I_n(x)=\\sum_{j=0}^{d_n}a_{n,j}x^j$，其中 $d_n=\\deg I_n$，而 $a_{n,j}$ 是大小为 $j$ 的独立集个数。问题是是否总存在下标 $0\\le m\\le d_n$，使得\n$$a_{n,0}\\le\\cdots\\le a_{n,m}\\ge\\cdots\\ge a_{n,d_n}.$$",
+      "title": "整数剩余类环共极大图的独立多项式单峰性"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-033152-8AF8-MehdiNezhadComaximalIndependencePolynomialUnimodality",
+  "review_scope": {
+    "boundary_cases": "Prime powers have no types and give the constant polynomial one. The empty independent set contributes one for all moduli, and each degree endpoint is allowed as a peak.",
+    "correspondence": {
+      "conclusion": "For every permitted modulus, there is an index between zero and the polynomial degree such that adjacent coefficients weakly increase before it and weakly decrease from it.",
+      "correspondence": "The Lean powersets enumerate types and families, natural division computes the radical quotient, finite products give the weights and binomial factors, and the coefficient comparisons encode the required weak peak.",
+      "definitions": "Types are nonempty proper subsets of the distinct prime factors. The type weight counts vertices by Corollary Five dot Four, and the intersecting-family sum gives the independence polynomial of the reduced graph.",
+      "hypotheses": "The introductory ring convention gives integer moduli at least two. Every such residue ring is finite, and the prime-power cases are local.",
+      "reviewer": "site-review-Po9fSUwch4-xDpZkSJPhGw4yCfp-uW-wRsAgYiinL8A",
+      "scope": "The registered proposition is the unimodality question for the independence polynomial of the reduced comaximal graph appearing in Problem Seven dot Three. Its quantifier extends over every allowed modulus.",
+      "source_statement": "The first arXiv version of Elham Mehdi-Nezhad’s paper asks in Problem Seven dot Three to study unimodality, log-concavity and zeros of the three graph polynomials covered by Theorem Five dot Five for all integer residue rings in the paper."
+    },
+    "dependencies": "The source correspondence uses the ring and graph conventions of the introduction, Lemma Two dot One and the local-ring paragraph, Corollary Five dot Four, and the first formula of Theorem Five dot Five. The Lean target imports Mathlib.",
+    "domains": "Moduli, prime factors, type sizes and coefficient indices are natural numbers. The polynomial has integer coefficients, with independent-set counts taking nonnegative values.",
+    "nonvacuity": "The modulus domain includes six, whose graph has two nonempty types and a polynomial with a positive degree. The constant coefficient equals one throughout the domain.",
+    "preparer": "site-publication-dd6ea2871c8fe288c060bf34cee0b00deceb33c0",
+    "reviewer": "site-review-Po9fSUwch4-xDpZkSJPhGw4yCfp-uW-wRsAgYiinL8A",
+    "source_sha256": "541219900511c67ae39eea6ecd6044f48c50d5612b72388d1ddc8d54a5edaa99",
+    "target_digest": "65fa2730d7135eb5b42288a3efb85b5559b21aef4f08d0d08d29836f6029ac36"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Elham Mehdi-Nezhad"
+    ],
+    "locator": "Problem Seven dot Three in Section Seven, the unimodality of the independence polynomial given in Theorem Five dot Five.",
+    "path": "README.md",
+    "prior_credit": "Elham Mehdi-Nezhad posed the question and gave the intersecting-family formula. B. A. Rather computed related graph polynomials for the full comaximal graph in the cases cited in the source.",
+    "revision": "dd6ea2871c8fe288c060bf34cee0b00deceb33c0",
+    "sha256": "541219900511c67ae39eea6ecd6044f48c50d5612b72388d1ddc8d54a5edaa99"
+  },
+  "source_digest": "541219900511c67ae39eea6ecd6044f48c50d5612b72388d1ddc8d54a5edaa99",
+  "sources": {
+    "README.md": {
+      "sha256": "541219900511c67ae39eea6ecd6044f48c50d5612b72388d1ddc8d54a5edaa99"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 < n →\n    let primes := n.primeFactors\n    let types := (primes.powerset.erase ∅).erase primes\n    let radical := primes.prod (fun p => p)\n    let weight := fun A : Finset ℕ =>\n      (n / radical) * (primes \\ A).prod (fun p => p - 1)\n    let independence : Polynomial ℤ := by\n      classical\n      exact types.powerset.sum fun family =>\n        if ∀ A ∈ family, ∀ B ∈ family, (A ∩ B).Nonempty then\n          family.prod fun A => (1 + Polynomial.X) ^ (weight A) - 1\n        else 0\n    ∃ m : ℕ, m ≤ independence.natDegree ∧\n      (∀ j : ℕ, j < m → independence.coeff j ≤ independence.coeff (j + 1)) ∧\n      (∀ j : ℕ, m ≤ j → j < independence.natDegree →\n        independence.coeff (j + 1) ≤ independence.coeff j)\n",
+    "state": "preparing",
+    "target_digest": "65fa2730d7135eb5b42288a3efb85b5559b21aef4f08d0d08d29836f6029ac36"
+  },
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "本题询问这些有限图的独立集个数随集合大小变化时是否总是先不减后不增。相交族公式为研究论文范围内各个模数的计数提供了统一的表达式。"
         }
       },
+      "review": {
+        "boundary_cases": "Prime powers have no types and give the constant polynomial one. The empty independent set contributes one for all moduli, and each degree endpoint is allowed as a peak.",
+        "correspondence": {
+          "conclusion": "For every permitted modulus, there is an index between zero and the polynomial degree such that adjacent coefficients weakly increase before it and weakly decrease from it.",
+          "correspondence": "The Lean powersets enumerate types and families, natural division computes the radical quotient, finite products give the weights and binomial factors, and the coefficient comparisons encode the required weak peak.",
+          "definitions": "Types are nonempty proper subsets of the distinct prime factors. The type weight counts vertices by Corollary Five dot Four, and the intersecting-family sum gives the independence polynomial of the reduced graph.",
+          "hypotheses": "The introductory ring convention gives integer moduli at least two. Every such residue ring is finite, and the prime-power cases are local.",
+          "reviewer": "site-review-Po9fSUwch4-xDpZkSJPhGw4yCfp-uW-wRsAgYiinL8A",
+          "scope": "The registered proposition is the unimodality question for the independence polynomial of the reduced comaximal graph appearing in Problem Seven dot Three. Its quantifier extends over every allowed modulus.",
+          "source_statement": "The first arXiv version of Elham Mehdi-Nezhad’s paper asks in Problem Seven dot Three to study unimodality, log-concavity and zeros of the three graph polynomials covered by Theorem Five dot Five for all integer residue rings in the paper."
+        },
+        "dependencies": "The source correspondence uses the ring and graph conventions of the introduction, Lemma Two dot One and the local-ring paragraph, Corollary Five dot Four, and the first formula of Theorem Five dot Five. The Lean target imports Mathlib.",
+        "domains": "Moduli, prime factors, type sizes and coefficient indices are natural numbers. The polynomial has integer coefficients, with independent-set counts taking nonnegative values.",
+        "evidence": {
+          "audit_sha256": "e033745131551b5d6e6bc121e23869f2756ba52f56b884e1733d1d50a41cee76",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4493f3c14a0ba9987438ac21f024234fca1c8b39247abcedb28044998c0bcfe8"
+        },
+        "nonvacuity": "The modulus domain includes six, whose graph has two nonempty types and a polynomial with a positive degree. The constant coefficient equals one throughout the domain.",
+        "preparer": "site-publication-dd6ea2871c8fe288c060bf34cee0b00deceb33c0",
+        "reviewer": "site-review-Po9fSUwch4-xDpZkSJPhGw4yCfp-uW-wRsAgYiinL8A",
+        "source_sha256": "541219900511c67ae39eea6ecd6044f48c50d5612b72388d1ddc8d54a5edaa99",
+        "target_digest": "65fa2730d7135eb5b42288a3efb85b5559b21aef4f08d0d08d29836f6029ac36"
+      },
       "source": {
         "authors": [
           "Elham Mehdi-Nezhad"
@@ -34,7 +58,7 @@
         "revision": "dd6ea2871c8fe288c060bf34cee0b00deceb33c0",
         "sha256": "541219900511c67ae39eea6ecd6044f48c50d5612b72388d1ddc8d54a5edaa99"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "65fa2730d7135eb5b42288a3efb85b5559b21aef4f08d0d08d29836f6029ac36"
     }
   }
