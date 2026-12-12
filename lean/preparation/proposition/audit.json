@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first modulus is two. Prime powers lie in the domain and yield the constant independence polynomial.",
+      "clause": "moduli-and-question",
+      "conclusion": "The target asserts unimodality for every allowed modulus, so a single failed modulus disproves that assertion.",
+      "definitions": "The modulus indexes the reduced comaximal graph of the integer residue ring and its independence polynomial.",
+      "dependencies": "The modulus domain follows the ring convention in the first paragraph of the introduction and the words for all n in Problem Seven dot Three.",
+      "hypotheses": "The introduction assumes that the multiplicative identity differs from zero. The allowed integer moduli are exactly the naturals greater than one.",
+      "nonvacuity": "The domain contains all powers of two with positive exponent and also composite moduli with distinct primes, such as six.",
+      "quantifiers": "Every natural modulus greater than one is quantified separately. The peak belongs to that modulus.",
+      "scope_and_credit": "Elham Mehdi-Nezhad posed Problem Seven dot Three. The frozen assertion is the independence-polynomial unimodality question within it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Each type is nonempty, so it intersects itself and its vertices can be chosen together. The empty independent set is included.",
+      "clause": "reduced-graph-and-independence",
+      "conclusion": "Each selected type contributes a nonempty vertex subset, and selected types must intersect so that no pair of selected vertices is adjacent.",
+      "definitions": "Vertices are the nonunits outside the Jacobson radical. Two distinct vertices are adjacent exactly when their generated ideals have sum equal to the ring.",
+      "dependencies": "The introduction defines the induced graph. Lemma Two dot One gives disjointness as the exact type criterion for adjacency.",
+      "hypotheses": "The graph is the induced graph of the integer residue ring. Its maximal ideals are indexed by the distinct primes dividing the modulus.",
+      "nonvacuity": "For modulus six, the vertices represented by two and four have the same type. The vertex represented by three has a disjoint type and is adjacent to each of them.",
+      "quantifiers": "The graph rule applies to every pair of distinct vertices. The type encoding applies to every vertex and to each candidate family of types.",
+      "scope_and_credit": "This is Mehdi-Nezhad’s reduced graph. The full comaximal graph treated in the cited comparisons has a different vertex set.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a prime power there are no type classes to weigh. Repeated prime factors affect the radical quotient while each prime occurs in the indexing set once.",
+      "clause": "types-and-class-sizes",
+      "conclusion": "Each type has the natural-number size given by the quotient by the radical times the product of one less than each omitted prime.",
+      "definitions": "The Lean powerset removes the empty set and the full prime set. The radical is the product of the distinct prime factors.",
+      "dependencies": "Corollary Five dot Four gives the radical quotient times the totient of the product of complementary primes. The product is squarefree, so its totient gives the displayed factors.",
+      "hypotheses": "The residue ring is finite. The radical divides the modulus, and distinct prime factors are at least two.",
+      "nonvacuity": "For modulus six the two types have weights two and one. Both occur as classes of actual vertices.",
+      "quantifiers": "For each allowed modulus, the formula supplies one weight for each nonempty proper subset of its finite set of distinct prime factors.",
+      "scope_and_credit": "This clause specializes Mehdi-Nezhad’s class-size result to the type labels given by primes instead of their indices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A nonintersecting candidate contributes zero. A repeated choice of a type in the intersection test is harmless because each type is nonempty.",
+      "clause": "intersecting-family-polynomial",
+      "conclusion": "The sum is the independence polynomial because it counts all independent vertex subsets by size according to their exact family of occupied types.",
+      "definitions": "The product over a family uses one factor per selected type. Its factor is the binomial polynomial of the class size with the constant term removed.",
+      "dependencies": "Theorem Five dot Five gives the independence-polynomial identity. Corollary Five dot Four gives the weights used for each integer residue ring.",
+      "hypotheses": "The graph has finite type-class sizes. Each type is nonempty and vertices within that class are pairwise nonadjacent.",
+      "nonvacuity": "The empty family passes the test, and whenever a type exists its singleton family also passes and contributes terms of positive degree.",
+      "quantifiers": "The outer sum ranges over all families drawn from the type set. Every two members of a contributing family must have nonempty intersection.",
+      "scope_and_credit": "The identity is the first polynomial formula in Mehdi-Nezhad’s theorem and provides the polynomial whose coefficient sequence is being tested.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The degree of the constant polynomial is zero, with a peak at index zero and no adjacent coefficients to compare.",
+      "clause": "empty-family-and-prime-powers",
+      "conclusion": "For prime powers the target polynomial is one. For every modulus its constant term is one because each nonempty family contributes zero to that coefficient.",
+      "definitions": "The empty family satisfies the intersection condition vacuously and has empty product equal to one.",
+      "dependencies": "The paragraph following Lemma Two dot One identifies the local-ring case. Theorem Five dot Five gives the empty-family term.",
+      "hypotheses": "A prime power has exactly one distinct prime factor. Its residue ring is local and its reduced comaximal graph has no vertices.",
+      "nonvacuity": "The empty family gives a nonzero polynomial for all moduli even when no type class is present.",
+      "quantifiers": "The empty family belongs to the powerset of the type set for every allowed modulus, including every prime power.",
+      "scope_and_credit": "Including this boundary case retains the universal scope of the subquestion as stated by Mehdi-Nezhad.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At degree zero the list consists only of the constant coefficient. For positive degree the inequality ranges stop at the leading coefficient.",
+      "clause": "coefficients-and-degree",
+      "conclusion": "The Lean coefficient calls use the same consecutive indices as the coefficient list in the manuscript, including the constant and leading coefficients.",
+      "definitions": "The integer coefficients are independent-set counts, and natural degree gives the largest nonzero coefficient index for this nonzero polynomial.",
+      "dependencies": "The generating-function definition in Section Five and the intersecting-family formula identify the coefficients with the original graph counts.",
+      "hypotheses": "The empty independent set provides constant coefficient one, establishing that the polynomial is nonzero.",
+      "nonvacuity": "For a graph with vertices there are terms of positive degree from the singleton independent sets, as occurs at modulus six.",
+      "quantifiers": "The modulus determines the polynomial before its coefficients are indexed. The relevant coefficient list runs from index zero to the natural degree.",
+      "scope_and_credit": "The integer coefficient representation retains precisely the independence counts required by this part of Mehdi-Nezhad’s question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both comparisons allow equality, including flat peaks. The corresponding side has no comparisons when the peak is at an endpoint.",
+      "clause": "weak-unimodal-peak",
+      "conclusion": "Before the peak the coefficient at the current index is at most the next one. From the peak up to the last pair the next coefficient is at most the current one.",
+      "definitions": "Weak unimodality means that the coefficient sequence is nondecreasing up to the peak and nonincreasing from the peak.",
+      "dependencies": "The formula from Theorem Five dot Five identifies the polynomial. The two adjacent comparisons express the weak coefficient property directly in integer arithmetic.",
+      "hypotheses": "The nonzero independence polynomial has a finite coefficient list. The peak is allowed at any index from zero through its degree.",
+      "nonvacuity": "Moduli with several distinct prime factors have coefficient lists of positive degree, so the universal problem includes genuine adjacent inequalities.",
+      "quantifiers": "For each allowed modulus there exists a natural peak index within the coefficient list. Adjacent inequalities are required for every index in the specified ranges.",
+      "scope_and_credit": "This is the unimodality assertion for the independence polynomial in Problem Seven dot Three. The question also names other properties and polynomials.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4493f3c14a0ba9987438ac21f024234fca1c8b39247abcedb28044998c0bcfe8",
+  "repository": "lean4human/L4H-20261212-033152-8AF8-MehdiNezhadComaximalIndependencePolynomialUnimodality",
+  "reviewer_operation": "site-review-Po9fSUwch4-xDpZkSJPhGw4yCfp-uW-wRsAgYiinL8A",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Problem Seven dot Three explicitly lists unimodality for the polynomials supplied by Theorem Five dot Five. Its first polynomial is the reduced graph independence polynomial, so asking whether that polynomial is unimodal for every permitted modulus is a separately answerable part of the original request. The frozen manuscript and Lean target retain the ring convention, reduced graph, type weights, intersecting families, empty contribution, full coefficient interval and weak peak conditions. The finite exact formula and the local-ring boundary account for every allowed modulus. The manuscript asks a yes-or-no question and the Lean target states its affirmative proposition.",
+  "source_digest": "541219900511c67ae39eea6ecd6044f48c50d5612b72388d1ddc8d54a5edaa99",
+  "target_id": "proposition"
+}
